@@ -27,6 +27,7 @@
     --regular-stroke: 2px;
     --thick-stroke: 4px;
     --radius: 4px;
+    --round-radius: 20px;
     --measure: 65ch;
   }
 
@@ -124,6 +125,7 @@
 
   theme-toggle button {
     background-color: transparent;
+    border-radius: var(--round-radius);
   }
 }
 
