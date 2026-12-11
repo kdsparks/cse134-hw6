@@ -11,7 +11,14 @@
     </noscript>
     <script blocking="render">
         try {
-            document.documentElement.dataset.theme = localStorage.getItem('theme');
+            const theme = localStorage.getItem('theme');
+            document.documentElement.dataset.theme = theme;
+            if (theme === 'dark') {
+                document.getElementById('logo-black').toggleAttribute('hidden');
+                document.getElementById('logo-white').toggleAttribute('hidden');
+                document.getElementById('moon-icon').toggleAttribute('hidden');
+                document.getElementById('sun-icon').toggleAttribute('hidden');
+            }
         }
         catch (error) {
             document.documentElement.dataset.theme = 'light';
@@ -30,20 +37,18 @@
     <link rel="expect" href="#lead-content" blocking="render">
 </head>
 <body>
-    <header>
-        <a href="/" rel="home">Home</a>
+    <header>       
         <nav>
             <ul>
+                <li><a href="/" rel="home"><img id="logo-black" src="assets/images/logo-black.svg" height="50px"><img id="logo-white" src="assets/images/logo-white.svg" height="50px" hidden></a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="now.html">Now</a></li>
                 <li><a href="making.html">Making</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><a href="form-no-js.html">No-JS Form</a></li>
-                <li><a href="form-with-js.html">JS Form</a></li>
             </ul>
         </nav>
         <theme-toggle>
-            <button>Change Theme</button>
+            <button alt="Toggle theme"><img id="moon-icon" src="assets/images/moon.webp" alt="Illustrated moon icon" height="20px" width="20px"><img id="sun-icon" src="assets/images/sun.webp" alt="Illustrated sun icon" height="20px" width="20px" hidden></button>
         </theme-toggle>
     </header>
     <main>

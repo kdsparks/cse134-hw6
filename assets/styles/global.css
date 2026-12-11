@@ -48,6 +48,12 @@
     background: var(--surface);
   }
 
+  /* Selects ul's that are descendants of nav's that are descendants of headers */
+  header nav ul {
+    list-style: none;
+    padding: 0;
+  }
+
   :is(h1, h2) { line-height: 1.2; text-wrap: balance; }
 
   h1 {
@@ -116,25 +122,8 @@
     color: var(--text);
   }
 
-  #char_count.near_limit {
-    font-style: italic;
-  }
-
-  #char_count.limit_reached {
-    font-weight: bold;
-  }
-
-  fun-fact {
-    --fact-background-color: var(--text-background, hsla(161, 21%, 64%, 0.5));
-    --fact-border-color: var(--text-accent-two, hsl(25, 77%, 10%));
-  }
-
-  .panel {
-    display: block;
-    background-color: var(--fact-background-color, hsla(161, 21%, 64%, 0.5));
-    border: var(--regular-stroke) solid var(--fact-border-color, hsl(25, 77%, 10%));
-    padding: var(--medium-space);
-    margin: var(--medium-space);
+  theme-toggle button {
+    background-color: transparent;
   }
 }
 
@@ -150,12 +139,16 @@
     padding-inline: var(--medium-space);
   }
 
-  /* Selects ul's that are descendants of nav's that are descendants of headers */
-  header nav ul {
+  header, header nav ul {
     display: flex;
     flex-wrap: wrap;
     gap: var(--medium-space);
-    list-style: none;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  header nav a:has(img) {
+    display: block;
   }
 
   blockquote {
