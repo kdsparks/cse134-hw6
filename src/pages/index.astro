@@ -1,0 +1,66 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../assets/styles/global.css";
+
+const pageTitle = "Home Page";
+---
+
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cadie on the Web</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <noscript>
+      <style>
+        theme-toggle {
+          display: none;
+        }
+      </style>
+    </noscript>
+    <!-- @ts-ignore -->
+    <script blocking="render">
+      try {
+        const theme = localStorage.getItem("theme");
+        document.documentElement.dataset.theme = theme;
+        if (theme === "dark") {
+          document.getElementById("logo-black").toggleAttribute("hidden");
+          document.getElementById("logo-white").toggleAttribute("hidden");
+          document.getElementById("moon-icon").toggleAttribute("hidden");
+          document.getElementById("sun-icon").toggleAttribute("hidden");
+        }
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none;
+        }
+      }
+    </style>
+    <script defer type="module" src="src/assets/scripts/script.js"></script>
+    <link rel="expect" href="#lead-content" blocking="render" />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <h1>Cadie Sparks</h1>
+      <h2>Welcome to my site</h2>
+      <p id="lead-content">
+        This page is under construction while I figure out what content to
+        feature here. For now the about page is moreso my "homepage".
+      </p>
+    </main>
+    <Footer />
+  </body>
+</html>

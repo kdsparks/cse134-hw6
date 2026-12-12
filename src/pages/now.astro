@@ -1,0 +1,77 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../assets/styles/global.css";
+
+const pageTitle = "Now Page";
+---
+
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <title>What I'm Doing Now</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <noscript>
+      <style>
+        theme-toggle {
+          display: none;
+        }
+      </style>
+    </noscript>
+    <!-- @ts-ignore -->
+    <script blocking="render">
+      try {
+        const theme = localStorage.getItem("theme");
+        document.documentElement.dataset.theme = theme;
+        if (theme === "dark") {
+          document.getElementById("logo-black").toggleAttribute("hidden");
+          document.getElementById("logo-white").toggleAttribute("hidden");
+          document.getElementById("moon-icon").toggleAttribute("hidden");
+          document.getElementById("sun-icon").toggleAttribute("hidden");
+        }
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none;
+        }
+      }
+    </style>
+    <script defer type="module" src="src/assets/scripts/script.js"></script>
+    <link rel="expect" href="#lead-content" blocking="render" />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <h1>As of late...</h1>
+      <section id="articles">
+        <h2>What I've been up to</h2>
+        <article id="article1" id="lead-content">
+          <h3>Antenna Building</h3>
+          <p>
+            Lately I've been working on a quarter wave ground plane antenna.
+          </p>
+          <div>My next steps:</div>
+          <ol>
+            <li>Finalize parts list</li>
+            <li>Home Depot trip to purchase parts</li>
+            <li>Solder the copper wire to the connector</li>
+            <li>Borrow a nanoVNA to test the bandwidth</li>
+          </ol>
+        </article>
+      </section>
+    </main>
+    <Footer />
+  </body>
+</html>
