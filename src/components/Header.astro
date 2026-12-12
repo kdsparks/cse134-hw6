@@ -1,17 +1,21 @@
+---
+import logoBlack from "../assets/images/logo-black.svg";
+import logoWhite from "../assets/images/logo-white.svg";
+import moon from "../assets/images/moon.webp";
+import sun from "../assets/images/sun.webp";
+---
+
 <header>
   <nav>
     <ul>
       <li>
         <a href="/" rel="home">
-          <img
-            id="logo-black"
-            src="src/assets/images/logo-black.svg"
-            height="50px"
-          />
+          <img id="logo-black" src={logoBlack.src} height="50px" alt="Home" />
           <img
             id="logo-white"
-            src="src/assets/images/logo-white.svg"
+            src={logoWhite.src}
             height="50px"
+            alt="Home"
             hidden
           />
         </a>
@@ -34,14 +38,14 @@
     <button>
       <img
         id="moon-icon"
-        src="src/assets/images/moon.webp"
+        src={moon.src}
         alt="Illustrated moon icon"
         height="20px"
         width="20px"
       />
       <img
         id="sun-icon"
-        src="src/assets/images/sun.webp"
+        src={sun.src}
         alt="Illustrated sun icon"
         height="20px"
         width="20px"
