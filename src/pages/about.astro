@@ -49,6 +49,9 @@ const pageTitle = "About Page";
     <script>
       import "../assets/scripts/script.js";
     </script>
+    <script>
+      import "../assets/scripts/facts.js";
+    </script>
     <link rel="expect" href="#lead-content" blocking="render" />
   </head>
   <body>
@@ -96,7 +99,15 @@ const pageTitle = "About Page";
           space for others' work that has left an impression on me. My hope for
           this site is that it continues to grow as I do.
         </p>
-        <p>Thanks for stopping by!</p>
+        <p>
+          Thanks for stopping by, check out an interesting fact while you're
+          here!
+        </p>
+        <noscript>
+          Enable JavaScript to load live data for this widget.
+        </noscript>
+        <fun-fact></fun-fact>
+        <button id="toggle">Toggle source</button>
       </section>
     </main>
     <Footer />
